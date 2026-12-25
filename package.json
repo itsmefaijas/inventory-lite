@@ -1,0 +1,1 @@
+{ "name": "inventory-lite", "version": "1.0.0", "description": "Offline stock tracking for small shops", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "scripts": { "test": "node --test" } }

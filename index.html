@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Lite: simple stock tracking for small shops</title>
+  <meta name="description" content="Keep a stock list, record stock in and out, see low-stock items and stock value, import and export CSV. Free and offline.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Inventory Lite</h1></header>
+  <main>
+    <section class="card"><div class="kpis" id="kpis"></div></section>
+    <section class="card">
+      <h2>Stock in / out</h2>
+      <div class="row">
+        <label class="field"><span>Item</span><select id="mvItem"></select></label>
+        <label class="field"><span>Quantity (+ in, − out)</span><input id="mvQty" type="number" step="any"></label>
+      </div>
+      <label class="field"><span>Reason</span><select id="mvReason"><option>sold</option><option>received</option><option>returned</option><option>damaged</option><option>count correction</option></select></label>
+      <div class="actions"><button type="button" class="primary" id="mvGo">Record</button></div>
+      <p id="mvMsg" role="status"></p>
+    </section>
+    <section class="card">
+      <h2>Items</h2>
+      <input id="find" type="search" placeholder="Search by code or name" style="margin-bottom:.6rem">
+      <div class="wrap"><table id="items"><thead><tr><th>Code</th><th>Name</th><th>Qty</th><th>Unit</th><th>Reorder at</th><th>Cost</th><th></th></tr></thead><tbody></tbody>
+        <tfoot><tr><td><input id="nSku" placeholder="Code"></td><td><input id="nName" placeholder="Name"></td><td><input id="nQty" type="number" step="any" placeholder="0"></td><td><input id="nUnit" placeholder="pcs"></td><td><input id="nRe" type="number" step="any"></td><td><input id="nCost" type="number" step="any"></td><td><button type="button" id="nAdd">Add</button></td></tr></tfoot></table></div>
+    </section>
+    <section class="card">
+      <h2>History</h2>
+      <div class="wrap"><table id="log"><thead><tr><th>When</th><th>Code</th><th>Change</th><th>Reason</th><th>After</th></tr></thead><tbody></tbody></table></div>
+      <div class="actions"><button type="button" id="expItems">Export items CSV</button><button type="button" id="expLog">Export history CSV</button><label class="primary" style="cursor:pointer;background:var(--navy);color:#fff;border-radius:10px;padding:.75rem 1.2rem">Import items CSV<input type="file" id="imp" accept=".csv,text/csv" hidden></label></div>
+      <p class="muted">CSV columns: <code>sku,name,qty,unit,reorder,cost</code>. Data is kept in this browser only; export regularly as a backup.</p>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/inventory-lite">Source on GitHub</a> · MIT</footer>
+  <script src="csv.js"></script>
+  <script src="stock.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
