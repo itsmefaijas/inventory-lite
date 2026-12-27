@@ -33,14 +33,29 @@
     <section class="card">
       <h2>Items</h2>
       <input id="find" type="search" placeholder="Search by code or name" style="margin-bottom:.6rem">
-      <div class="wrap"><table id="items"><thead><tr><th>Code</th><th>Name</th><th>Qty</th><th>Unit</th><th>Reorder at</th><th>Cost</th><th></th></tr></thead><tbody></tbody>
-        <tfoot><tr><td><input id="nSku" placeholder="Code"></td><td><input id="nName" placeholder="Name"></td><td><input id="nQty" type="number" step="any" placeholder="0"></td><td><input id="nUnit" placeholder="pcs"></td><td><input id="nRe" type="number" step="any"></td><td><input id="nCost" type="number" step="any"></td><td><button type="button" id="nAdd">Add</button></td></tr></tfoot></table></div>
+      <div class="wrap"><table id="items"><thead><tr><th>Code</th><th>Name</th><th>Qty</th><th>Unit</th><th>Reorder at</th><th>Cost</th><th>Price</th><th>Supplier</th><th>Days left</th><th></th></tr></thead><tbody></tbody>
+        <tfoot><tr><td><input id="nSku" placeholder="Code"></td><td><input id="nName" placeholder="Name"></td><td><input id="nQty" type="number" step="any" placeholder="0"></td><td><input id="nUnit" placeholder="pcs"></td><td><input id="nRe" type="number" step="any"></td><td><input id="nCost" type="number" step="any"></td><td><input id="nPrice" type="number" step="any"></td><td><input id="nSup" placeholder="Supplier"></td><td></td><td><button type="button" id="nAdd">Add</button></td></tr></tfoot></table></div>
+    </section>
+    <section class="card">
+      <h2>What to order</h2>
+      <p class="muted">Items at or below their reorder level. The suggested amount fills stock to twice the reorder level, or 30 days of sales if that is more.</p>
+      <div class="wrap"><table id="reorder"><thead><tr><th>Item</th><th>Have</th><th>Order</th><th>Supplier</th><th>Cost</th></tr></thead><tbody></tbody></table></div>
+      <p id="reorderEmpty" class="muted">Nothing to order right now.</p>
+      <div class="actions"><button type="button" id="copyOrder">Copy order for WhatsApp</button></div>
+      <p id="orderMsg" class="muted" role="status"></p>
+    </section>
+    <section class="card">
+      <h2>Stock count</h2>
+      <p class="muted">Count the shelf and type what you find. Only items you fill in change, and each change is logged as a count correction.</p>
+      <div class="wrap"><table id="count"><thead><tr><th>Item</th><th>System</th><th>Counted</th></tr></thead><tbody></tbody></table></div>
+      <div class="actions"><button type="button" id="applyCount">Save count</button></div>
+      <p id="countMsg" class="muted" role="status"></p>
     </section>
     <section class="card">
       <h2>History</h2>
       <div class="wrap"><table id="log"><thead><tr><th>When</th><th>Code</th><th>Change</th><th>Reason</th><th>After</th></tr></thead><tbody></tbody></table></div>
-      <div class="actions"><button type="button" id="expItems">Export items CSV</button><button type="button" id="expLog">Export history CSV</button><label class="primary" style="cursor:pointer;background:var(--navy);color:#fff;border-radius:10px;padding:.75rem 1.2rem">Import items CSV<input type="file" id="imp" accept=".csv,text/csv" hidden></label></div>
-      <p class="muted">CSV columns: <code>sku,name,qty,unit,reorder,cost</code>. Data is kept in this browser only; export regularly as a backup.</p>
+      <div class="actions"><button type="button" id="expItems">Export items CSV</button><button type="button" id="expLog">Export history CSV</button><label class="primary" style="cursor:pointer;background:var(--navy);color:#fff;border-radius:10px;padding:.75rem 1.2rem">Import items CSV<input type="file" id="imp" accept=".csv,text/csv" hidden></label><button type="button" id="backup">Full backup</button><label class="filebtn">Restore backup<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+      <p class="muted">CSV columns: <code>sku,name,qty,unit,reorder,cost,price,supplier</code> (price and supplier are optional). Data is kept in this browser only; export regularly as a backup.</p>
     </section>
   </main>
   <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/inventory-lite">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>

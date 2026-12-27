@@ -99,3 +99,8 @@ main{max-width:1100px}
 tr.low td{color:var(--err);font-weight:600}
 .wrap{overflow-x:auto}
 td input{padding:.35rem;min-width:4rem}
+
+/* v3 features */
+.filebtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-sm);padding:.78rem 1.3rem;cursor:pointer;font-weight:650;background:var(--card)}
+.filebtn:hover{border-color:var(--blue);color:var(--blue)}
+#count input{max-width:7rem}
